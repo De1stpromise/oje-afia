@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order / Request Service – ỌJÉ AFIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">ỌJÉ AFIA</a>
+<nav class="main-nav">
+  <a href="order.html">Order/Service</a>
+  <a href="partner.html">Partner</a>
+  <a href="about.html">About</a>
+  <a href="reviews.html">Reviews/Complaints</a>
+  <a href="contact.html">Contact</a>
+</nav>
+    <a href="order.html" class="btn btn-primary">Request Service</a>
+  </div>
+</header>
+<main>
+
+  <!-- ORDER PAGE INTRO -->
+  <section class="order-intro">
+    <div class="container">
+      <h1>Request a Service</h1>
+      <p class="order-subtitle">Choose what you need below. Fill in your details, confirm, and we'll pick it up on WhatsApp instantly.</p>
+    </div>
+  </section>
+
+  <!-- SERVICE PICKER -->
+  <section class="service-picker">
+    <div class="container">
+      <div class="picker-grid">
+
+        <button type="button" class="picker-card" data-service="dispatch">
+          <span class="picker-icon">📦</span>
+          <h2>Messenger Dispatch</h2>
+          <p>Send documents or packages across Enugu.</p>
+        </button>
+
+        <button type="button" class="picker-card" data-service="grocery">
+          <span class="picker-icon">🛒</span>
+          <h2>Grocery Delivery</h2>
+          <p>Get market items delivered to your door.</p>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMS -->
+  <section class="order-forms">
+    <div class="container">
+
+      <!-- PROMPT SHOWN WHEN NO SERVICE IS SELECTED -->
+      <p id="no-service-message" class="no-service-message">Select a service above to see the request form.</p>
+
+   <!-- MESSENGER DISPATCH FORM -->
+      <form id="dispatch-form" class="order-form" style="display: none;">
+        <h2 class="form-title">Messenger Dispatch Details</h2>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="dispatch-name">Full Name</label>
+            <input type="text" id="dispatch-name" name="fullName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-phone">Phone Number</label>
+            <input type="tel" id="dispatch-phone" name="phoneNumber" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-whatsapp">WhatsApp Number (if different)</label>
+            <input type="tel" id="dispatch-whatsapp" name="whatsappNumber">
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-pickup">Pickup Address</label>
+            <input type="text" id="dispatch-pickup" name="pickupAddress" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-delivery">Delivery Address</label>
+            <input type="text" id="dispatch-delivery" name="deliveryAddress" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-receiver-phone">Receiver’s Phone</label>
+            <input type="tel" id="dispatch-receiver-phone" name="receiverPhone" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-size">Approximate Size / Weight</label>
+            <input type="text" id="dispatch-size" name="sizeWeight" placeholder="e.g. Small envelope, 2kg bag">
+          </div>
+
+          <div class="form-group">
+            <label for="dispatch-time">Preferred Pickup Time</label>
+            <input type="text" id="dispatch-time" name="pickupTime" placeholder="e.g. Today, 3:00 PM">
+          </div>
+
+          <div class="form-group form-full">
+            <label for="dispatch-item">Item Description</label>
+            <textarea id="dispatch-item" name="itemDescription" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label for="dispatch-notes">Additional Notes</label>
+            <textarea id="dispatch-notes" name="additionalNotes" rows="2"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit form-full">Review & Send </button>
+
+        </div>
+      </form>
+
+    <!-- GROCERY DELIVERY FORM -->
+      <form id="grocery-form" class="order-form" style="display: none;">
+        <h2 class="form-title">Grocery Delivery Details</h2>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="grocery-name">Full Name</label>
+            <input type="text" id="grocery-name" name="fullName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="grocery-phone">Phone Number</label>
+            <input type="tel" id="grocery-phone" name="phoneNumber" required>
+          </div>
+
+          <div class="form-group">
+            <label for="grocery-whatsapp">WhatsApp Number (if different)</label>
+            <input type="tel" id="grocery-whatsapp" name="whatsappNumber">
+          </div>
+
+          <div class="form-group">
+            <label for="grocery-address">Delivery Address</label>
+            <input type="text" id="grocery-address" name="deliveryAddress" required>
+          </div>
+
+          <div class="form-group form-full">
+            <label for="grocery-time">Preferred Delivery Time</label>
+            <input type="text" id="grocery-time" name="deliveryTime" placeholder="e.g. Tomorrow, 10:00 AM">
+          </div>
+
+          <!-- GROCERY ITEM TABLE -->
+          <div class="form-full">
+            <label class="grocery-table-label">Select Grocery Items</label>
+
+            <div class="grocery-table-wrap">
+              <table class="grocery-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <tr class="category-row"><td colspan="2">Foodstuffs & Grains</td></tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Rice (bag)"> Rice (bag)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Beans (paint)"> Beans (paint)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Garri (paint)"> Garri (paint)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+
+                  <tr class="category-row"><td colspan="2">Vegetables & Fresh Produce</td></tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Tomatoes (basket)"> Tomatoes (basket)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Onions (bag)"> Onions (bag)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Pepper (basket)"> Pepper (basket)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+
+                  <tr class="category-row"><td colspan="2">Proteins</td></tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Chicken (kg)"> Chicken (kg)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Fish (kg)"> Fish (kg)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Eggs (crate)"> Eggs (crate)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+
+                  <tr class="category-row"><td colspan="2">Dairy & Beverages</td></tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Milk (carton)"> Milk (carton)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Bottled Water (pack)"> Bottled Water (pack)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+
+                  <tr class="category-row"><td colspan="2">Household Items</td></tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Tissue Paper (pack)"> Tissue Paper (pack)</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+                  <tr>
+                    <td><label><input type="checkbox" class="item-check" data-item="Detergent"> Detergent</label></td>
+                    <td><input type="number" class="qty-input" min="1" value="1"></td>
+                  </tr>
+
+                  <tr class="category-row"><td colspan="2">Others</td></tr>
+                  <tr>
+                    <td colspan="2">
+                      <input type="text" id="grocery-other-item" placeholder="Type any item not listed above">
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-group form-full">
+            <label for="grocery-notes">Additional Notes</label>
+            <textarea id="grocery-notes" name="additionalNotes" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit form-full">Review & Send </button>
+
+        </div>
+      </form>
+
+    </div>
+  </section>
+  <section class="order-forms">
+    <div class="container">
+      <!-- dispatch-form and grocery-form placeholders -->
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/+2347063158283" class="whatsapp-float" target="_blank" rel="noopener">
+  WhatsApp
+</a>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+
+    <div class="footer-col footer-brand">
+      <a href="index.html" class="footer-logo">ỌJÉ AFIA</a>
+      <p class="footer-tagline">Reliable dispatch and grocery delivery, built for Enugu.</p>
+      <p class="footer-note">Real customer reviews, no filtering.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Operating Hours</h4>
+      <ul class="footer-list">
+        <li><span>Mon – Sat</span> 8:00 AM – 6:00 PM</li>
+      </ul>
+      <p class="footer-note">Orders outside these hours are handled first thing the next day.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Contact & Coverage</h4>
+      <ul class="footer-list">
+        <li><a href="https://wa.me/+2347063158283" target="_blank" rel="noopener">WhatsApp: +234 706 315 8283</a></li>
+        <li><a href="mailto:hello@ojeafia.com">hello@ojeafia.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Legal</h4>
+      <ul class="footer-list">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+      <a href="https://wa.me/+2347063158283" target="_blank" rel="noopener" class="btn btn-whatsapp footer-cta">Chat on WhatsApp</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2026 ỌJÉ AFIA. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="order.js"></script>
+</body>
+</html>
